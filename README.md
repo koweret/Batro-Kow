@@ -12,4 +12,3 @@ Credits are found ingame (or in main.lua);
 Note that credits list all people who contributed, indirectly or not, in order of contribution amount
 ## Dependencies
 - [Talisman](https://github.com/SpectralPack/Talisman)
-- [3xCredits](https://github.com/AuroraKy/3xCredits)
