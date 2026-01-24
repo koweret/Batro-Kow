@@ -34,6 +34,13 @@ SMODS.Atlas {
 		prefix_config = { key = false }
 	}
 
+SMODS.Atlas({
+    key = 'modicon',
+    path = 'icon.png',
+    px = 55,
+    py = 55
+})
+
 -- contains function
 function listcontains(list, x)
 	for _, v in pairs(list) do
@@ -73,6 +80,12 @@ SMODS.Atlas {
 -- Idea: Me
 -- Sound: osk (?)
 SMODS.Sound({key = 'tspinsound', path = 'clearspin.ogg',})
+-- fizzle (from minecraft tnt) and explode (from minecraft tnt)
+-- Credits:
+-- Idea: Me
+-- Sound: uhhhhhhhhhhhhhhhhhhhhh
+SMODS.Sound({key = 'fizzle', path = 'fizzle.ogg',})
+SMODS.Sound({key = 'explode', path = 'explode.ogg',})
 -- GREEN sound and shader
 -- Credits:
 -- Idea: Me
@@ -273,7 +286,7 @@ SMODS.Joker {
 		return { vars = { card.ability.extra.chips } }
 	end,
 	credit = {
-		art = "Kowa & SodaKettle",
+		art = "Kowa, SodaKettle",
 		code = "Kowa",
 		concept = "Kowa"
 	},
@@ -317,7 +330,7 @@ SMODS.Joker {
 		return { vars = { card.ability.extra.mult } }
 	end,
 	credit = {
-		art = "Kowa & SodaKettle",
+		art = "Kowa, SodaKettle",
 		code = "Kowa",
 		concept = "Kowa"
 	},
@@ -356,12 +369,12 @@ SMODS.Joker {
 	cost = 6,
 	config = { extra = { dollars = 2, } },
 	atlas = 'Jokers',
-	pos = { x = 0, y = 2 },
+	pos = { x = 4, y = 2 },
 	loc_vars = function(self,info_queue,card)
 		return { vars = { card.ability.extra.dollars } }
 	end,
 	credit = {
-		art = "Kowa & SodaKettle",
+		art = "Kowa, SodaKettle",
 		code = "Kowa",
 		concept = "Kowa"
 	},
@@ -410,7 +423,7 @@ SMODS.Joker{
 		return { vars = {card.ability.extra.add_mult, card.ability.extra.base_mult, straight_name}}
 	end,
 	credit = {
-		art = "Kowa & LocalThunk",
+		art = "Kowa, LocalThunk",
 		code = "Kowa",
 		concept = "Kowa"
 	},
@@ -423,7 +436,7 @@ SMODS.Joker{
 					colour = G.C.RED
 				}
 			else
-				card.ability.extra.base_mult = 2
+				card.ability.extra.base_mult = 1.5
 				return {
 					message = localize("k_reset"),
 					colour = G.C.RED
@@ -466,7 +479,7 @@ SMODS.Joker{
 		return { vars = {card.ability.extra.x_mult, pair_name}}
 	end,
 	credit = {
-		art = "Kowa & osk",
+		art = "Kowa, osk",
 		code = "Kowa",
 		concept = "Kowa"
 	},
@@ -530,7 +543,7 @@ SMODS.Joker{
 		return { vars = {card.ability.extra.x_mult, pair_name, toak_name}}
 	end,
 	credit = {
-		art = "Kowa & osk",
+		art = "Kowa, osk",
 		code = "Kowa",
 		concept = "Kowa"
 	},
@@ -596,7 +609,7 @@ SMODS.Joker{
 		return { vars = {card.ability.extra.x_mult, colours = {HEX('000000'), HEX('FFFFFF'),}}}
 	end,
 	credit = {
-		art = "Kowa & GeminiEntropic",
+		art = "Kowa, GeminiEntropic",
 		code = "Kowa",
 		concept = "GeminiEntropic"
 	},
@@ -661,7 +674,7 @@ SMODS.Joker{
 	end,
 	credit = {
 		art = "Kowa",
-		code = "Kowa & Yahiamice",
+		code = "Kowa, Yahiamice",
 		concept = "Kowa"
 	},
 	add_to_deck = function(self, card, from_debuff)
@@ -708,7 +721,7 @@ SMODS.Edition{
     },
 	credit = {
 		art = "Yahimod",
-		code = "Yahiamice & Kowa",
+		code = "Yahiamice, Kowa",
 		concept = "Kowa"
 	},
 	weight = 10,
@@ -750,7 +763,7 @@ SMODS.Edition{
 	end,
 }
 -- shamelessly copied from cryptid. i have no idea what i'm doing
--- i (kowa) shamelessly copied from yahimod. i do not wanna learn f#
+-- i (kowa) shamelessly copied from yahimod. i do not wanna learn glsl
 
 -- Credits:
 -- Code: Yahimod & Me
@@ -802,8 +815,8 @@ SMODS.Edition{
 		return { vars = { self.config.x_chips } }
 	end,
 	credit = {
-		art = "Yahimod",
-		code = "Yaiamice & Kowa",
+		art = "Yahimod, Kowa",
+		code = "Yaiamice, Kowa",
 		concept = "Kowa"
 	},
 	calculate = function(self, card, context)
@@ -850,8 +863,8 @@ SMODS.Tag {
         info_queue[#info_queue + 1] = G.P_CENTERS.e_kwjk_oceanic
     end,
 	credit = {
-		art = "Kowa",
-		code = "Kowa",
+		art = "Kowa, LocalThunk",
+		code = "Kowa, VanillaRemade",
 		concept = "Kowa"
 	},
     apply = function(self, tag, context)
@@ -1045,8 +1058,9 @@ SMODS.Joker{
     loc_txt = {
         name = 'Kowa',
         text = {
-			"{B:1,C:white}^^#1# Mult{} for each",
-			"{C:hearts}Heart{} held in hand"
+			"Gives {X:mult,C:white}X-Mult{} depending",
+			"on how much {C:mult}Mult{} you have",
+			"{C:inactive,s:0.6}Formula: 3*floor(1+log10(mult)){}"
 		},
 	},
     atlas = 'Jokers',
@@ -1059,9 +1073,9 @@ SMODS.Joker{
     perishable_compat = false,
     pos = {x=2, y=3},
 	soul_pos = {x=3, y=3},
-    config = { extra = { hyper_arrows = 2, hyper_mult = 1.01}},
+    config = { extra = { }, },
     loc_vars = function(self, info_queue, card)
-		return { vars = { card.ability.extra.hyper_mult, colours = {HEX('834742')} } }
+		return { vars = { } }
 	end,
 	credit = {
 		art = "Kowa, LocalThunk",
@@ -1069,21 +1083,9 @@ SMODS.Joker{
 		concept = "Kowa"
 	},
     calculate = function(self, card, context)
-		if context.individual and context.cardarea == G.hand and not context.end_of_round and context.other_card:is_suit('Hearts') then
-            if context.other_card.debuff then
-                return {
-                    message = localize('k_debuffed'),
-                    colour = G.C.RED
-                }
-            else
-                return {
-                    hypermult = {
-						card.ability.extra.hyper_arrows,
-						card.ability.extra.hyper_mult
-					}
-				}
-            end
-        end
+		if context.cardarea == G.jokers and context.joker_main then
+			return { xmult = 3*math.floor(1+math.log10(mult)) }
+		end
     end
 }
 
@@ -1296,5 +1298,96 @@ SMODS.Joker{
 				card = card,
 			}
 		end
-	end
+	end,
+	credit = {
+		art = "Kowa",
+		code = "Jevonn",
+		concept = "Kowa"
+	}
+}
+-- Samsung Galaxy Note 7
+-- Idea: Me
+-- Art: Me
+-- Code: LocalThunk & Me
+SMODS.Joker {
+    key = "galaxynote7",
+	loc_txt = {
+		name = 'Samsung Galaxy Note 7',
+		text = {
+			"{C:chips}+#1#{} Chips",
+            "{C:green}#2# in #3#{} chance this",
+            "card explodes at",
+            "the end of the round",
+		}
+	},
+    blueprint_compat = true,
+    eternal_compat = false,
+    rarity = 1,
+    cost = 5,
+	atlas = 'Jokers',
+    pos = { x = 5, y = 0 },
+    config = { extra = { odds = 7, chips = 70 } },
+    loc_vars = function(self, info_queue, card)
+        local numerator, denominator = SMODS.get_probability_vars(card, 1, card.ability.extra.odds, 'kwjk_galaxynote7')
+        return { vars = { card.ability.extra.chips, numerator, denominator } }
+    end,
+    calculate = function(self, card, context)
+        if context.end_of_round and context.game_over == false and context.main_eval and not context.blueprint then
+            if SMODS.pseudorandom_probability(card, 'kwjk_galaxynote7', 1, card.ability.extra.odds) then
+                SMODS.destroy_cards(card, nil, nil, true)
+                return {
+                    message = "BANG!",
+					sound = "kwjk_explode"
+                }
+            else
+                return {
+                    message = "fizzle...",
+					sound = "kwjk_fizzle"
+                }
+            end
+        end
+        if context.joker_main then
+            return {
+                chips = card.ability.extra.chips
+            }
+        end
+    end,
+	credit = {
+		art = "Kowa",
+		code = "LocalThunk, Kowa",
+		concept = "Kowa"
+	}
+}
+
+-- Cognitohazard
+-- Idea: Me
+-- Art: Me
+-- Code: Me
+SMODS.Joker {
+	key = "cognitohazard",
+	loc_txt = {
+		name = 'Cognitohazard',
+		text = {
+			"{C:rare}Rare{} Jokers",
+			"each give {X:mult,C:white}X#1#{} Mult",
+			"{C:inactive,s:0.6}dontlookatitdontlookatitdontlookatit{}"
+		}
+	},
+	blueprint_compat = true,
+    eternal_compat = true,
+    rarity = 2,
+    cost = 8,
+	atlas = 'Jokers',
+    pos = { x = 5, y = 1 },
+	config = { extra = { xmult = 2 } },
+	loc_vars = function(self, info_queue, card)
+        return { vars = { card.ability.extra.xmult } }
+    end,
+    calculate = function(self, card, context)
+        if context.other_joker and (context.other_joker.config.center.rarity == 3 or context.other_joker.config.center.rarity == "Rare") then
+            return {
+                xmult = card.ability.extra.xmult
+            }
+        end
+    end,
 }
